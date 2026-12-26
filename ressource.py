@@ -1,0 +1,23 @@
+class Ressource:
+    def __init__(self, nom: str):
+        self.nom = nom
+        print(f"[INIT] Création de la ressource '{nom}'")
+
+    def __del__(self):
+        print(f"[DEL] Destruction de la ressource '{self.nom}'")
+
+    def utiliser(self):
+        print(f"[USE] Utilisation de '{self.nom}'")
+
+
+if __name__ == "__main__":
+    r = Ressource("Fichier de données")
+    autre = r          # deuxième référence vers le même objet
+    r.utiliser()
+
+    del r
+    print("r supprimé, l'objet existe encore")
+    autre.utiliser()
+
+    del autre          # dernière référence
+    print("Fin du programme")
